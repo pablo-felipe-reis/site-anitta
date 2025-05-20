@@ -1,0 +1,38 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+    "type": "chrome",
+    "request": "launch",
+    "name": "aula1.html",
+    "url": "http://localhost:8080/aula1.html",
+    "webRoot": "${workspaceFolder}"
+},
+ {
+    "type": "chrome",
+    "request": "launch",
+    "name": "aula2.html",
+    "url": "http://localhost:8080/aula2.html",
+    "webRoot": "${workspaceFolder}"
+}
+             ,
+ {
+    "type": "chrome",
+    "request": "launch",
+    "name": "aula3.html",
+    "url": "http://localhost:8080/aula3.html",
+    "webRoot": "${workspaceFolder}"
+},
+ {
+    "type": "chrome",
+    "request": "launch",
+    "name": "aula4.html",
+    "url": "http://localhost:8080/aula4.html",
+    "webRoot": "${workspaceFolder}"
+}
+]
+}

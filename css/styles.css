@@ -1,0 +1,70 @@
+
+
+/* quando criamos um estilo para um ID, colocamos com # */
+#home {
+    background-color: #492b9b;
+    padding: 20px;
+    border-radius: 5px;
+    margin: 20px auto;
+    width: 80%;
+    text-align: center;
+    color: rgb(32, 213, 23);
+}
+
+/* quando criamos um estilo para uma classe (class), colocamos com . */
+.buttons {
+    margin-top: 15px;
+}
+/* quando criamos um estilo para um elemento HTML, colocamos o nome do elemento */
+button {
+    padding: 15px 25px;
+    margin: 0 15px;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+}
+#sim {
+    background-color: #4CAF50;
+    color: white;
+}
+#nao {
+    background-color: #f44336;
+    color: white;
+}
+#video-btn {
+    background-color: #ff0000;
+    color: white;
+}
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 80px;
+}
+h1 {
+    color: #ac7f1f;
+}
+h2 {
+    color: #3a1a92;
+}
+p {
+    color: #d43299b5;
+}
+img {
+    border-radius: 10px;
+    margin-top: 20px;
+}
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+li {
+    background-color: #f2f2f2;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+.destaque {
+    font-size: 18px;
+    font-weight: bold;
+}

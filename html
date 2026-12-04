@@ -1,12 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anitta — Página de Fã</title>
-  <link rel="stylesheet" type="text/css" href="CSS/styles.css">
-  <script src="script/index.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-base: #120c18;
+      --bg-elevated: #1c1326;
+      --surface-card: rgba(34, 24, 46, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --accent-rose: #ff4d8d;
+      --accent-gold: #f2b84b;
+      --accent-lime: #8ce99a;
+      --text-primary: #f7f4fa;
+      --text-secondary: #c5bdd1;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -14,162 +27,497 @@
     }
 
     body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-primary);
       min-height: 100vh;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: linear-gradient(135deg, #1b0b2e 0%, #4b1248 50%, #ff2e63 100%);
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 32px 16px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 77, 141, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(242, 184, 75, 0.12), transparent 45%),
+        linear-gradient(180deg, #160e20 0%, #0e0914 100%);
+      padding: 36px 18px 56px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 720px;
-      background: rgba(20, 12, 32, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
       padding: 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 28px;
     }
 
-    .bio {
-      margin-bottom: 24px;
-      line-height: 1.6;
-      font-size: 17px;
-      color: #f4eefc;
-    }
-
-    .bio p {
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
       margin-bottom: 10px;
     }
 
-    .bio p:first-child {
-      font-size: 26px;
-      color: #ff6b9d;
-      margin-bottom: 14px;
-    }
-
-    .gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .gallery-item {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      max-width: 420px;
-      height: auto;
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-      margin-bottom: 20px;
-    }
-
     h1 {
-      font-size: 20px;
-      margin-bottom: 14px;
-      color: #ffd6e5;
-    }
-
-    ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    li {
-      background: rgba(255, 46, 99, 0.18);
-      border: 1px solid rgba(255, 107, 157, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .buttons {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 15px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
       font-weight: 700;
-      margin: 6px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 14px;
     }
 
-    button:hover {
+    .hero-copy p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-elevated);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .section-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Galeria expandida da Anitta */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-tile {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gallery-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 77, 141, 0.45);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .gallery-label {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Botões de Sucessos */
+    .hits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .hit-action {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .hit-action:hover {
+      background: rgba(255, 77, 141, 0.14);
+      border-color: rgba(255, 77, 141, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .hit-action.active {
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.28), rgba(242, 184, 75, 0.18));
+      border-color: var(--accent-gold);
+      color: #ffffff;
+    }
+
+    .hit-badge {
+      font-size: 11px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .audio-panel {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(14, 9, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 50px;
+    }
+
+    .audio-status-text {
+      font-size: 13px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .stop-audio-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .stop-audio-btn.visible {
+      display: inline-block;
+    }
+
+    .stop-audio-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Enquete Sim / Não */
+    .poll-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vote-yes,
+    .vote-no {
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .vote-yes {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
+    }
+
+    .vote-no {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+    }
+
+    .vote-yes:hover,
+    .vote-no:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .poll-feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-lime);
+      min-height: 20px;
+    }
+
+    /* Botão YouTube */
+    .yt-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff4d8d, #e0316e);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yt-cta-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(255, 77, 141, 0.42);
     }
 
-    #sim {
-      background: #22c55e;
-      color: #081b10;
-    }
+    @media (max-width: 760px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
 
-    #nao {
-      background: #ef4444;
-      color: #ffffff;
-    }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
 
-    #video-btn {
-      background: linear-gradient(90deg, #ff2e63, #ff8a00);
-      color: #ffffff;
-      padding: 12px 26px;
+      .section-card {
+        padding: 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="bio">
-      <p><strong>Essa é a Anitta!</strong></p>
-      <p><strong>Ela é uma artista incrível e tem muitos fãs ao redor do mundo.</strong></p>
-      <p><strong>Ela começou sua carreira em 2010 e rapidamente se tornou uma das artistas mais populares do Brasil.</strong></p>
-      <p><strong>Ela é uma cantora e compositora brasileira de pop e funk.</strong></p>
-      <p><strong>Ela é conhecida por suas músicas contagiantes e performances energéticas.</strong></p>
-    </section>
+  <div class="page-wrapper">
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">Pop Brasileiro • Palco &amp; Estilo</span>
+        <h1>Essa é a Anitta!</h1>
+        <p>
+          Cantora, compositora, atriz e empresária brasileira que projetou o pop e o funk do Brasil para o cenário internacional.
+        </p>
+        <p>
+          Reconhecida pela versatilidade artística, performances marcantes e hits que dominaram paradas dentro e fora do país.
+        </p>
+      </div>
 
-    <section class="gallery">
-      <div class="gallery-item">
-        <img src="imagem/anitta-image.jpg" alt="Anitta">
-        <h1>Melhores Sucessos de Anitta</h1>
-        <ul>
-          <li>Bang</li>
-          <li>Meiga e Abusada</li>
-          <li>Mostrar das Poderosas</li>
-          <li>Paradinha</li>
-          <li>Vai Malandra</li>
-        </ul>
+      <div class="hero-photo-frame">
+        <img
+          src="https://vejario.abril.com.br/wp-content/uploads/2026/11/indicada-grammy-anitta.jpg?quality=70&w=960&h=640&crop=1&strip=all"
+          alt="Anitta sorrindo ao lado de um troféu em evento musical"
+        />
+      </div>
+    </header>
 
-        <div class="buttons">
-          <h1>Você gosta da Anitta?</h1>
-          <button id="sim">Sim</button>
-          <button id="nao">Não</button>
-        </div>
+    <section class="section-card" aria-label="Galeria de fotos da Anitta">
+      <div class="section-header">
+        <h2>Galeria da Anitta</h2>
+        <p class="section-subtitle">Registros de palco, figurinos e momentos marcantes da carreira.</p>
+      </div>
 
-        <div class="buttons">
-          <h1>Clique aqui para assistir um sucesso da Diva do Brasil!</h1>
-          <button id="video-btn">Assistir no YouTube</button>
-        </div>
+      <div class="gallery-grid">
+        <article class="gallery-tile">
+          <img
+            src="https://vejario.abril.com.br/wp-content/uploads/2026/11/indicada-grammy-anitta.jpg?quality=70&w=960&h=640&crop=1&strip=all"
+            alt="Anitta sorrindo ao lado de um troféu em evento musical"
+          />
+          <div class="gallery-label">Premiações e conquistas</div>
+        </article>
+
+        <article class="gallery-tile">
+          <img
+            src="https://s2-g1.glbimg.com/Kh78HwHCyYYE5wvfIVTg54e24_M=/0x0:1200x800/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2019/f/A/jaNJw7SIAVjIrwq7NE3w/whatsapp-image-2019-08-26-at-00.13.07.jpeg"
+            alt="Anitta cantando no palco com iluminação colorida"
+          />
+          <div class="gallery-label">Performance ao vivo no palco</div>
+        </article>
+
+        <article class="gallery-tile">
+          <img
+            src="https://ffw.com.br/wp-content/uploads/2026/05/anitta.jpg"
+            alt="Anitta com figurino criativo em produção visual"
+          />
+          <div class="gallery-label">Figurinos e estética visual</div>
+        </article>
       </div>
     </section>
-  </main>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Melhores Sucessos de Anitta</h2>
+        <p class="section-subtitle">Clique em uma faixa para ouvir o trecho correspondente.</p>
+      </div>
+
+      <div class="hits-list">
+        <button class="hit-action" type="button" data-musica="Envolver" data-trecho="Envolver!">
+          <span>Envolver</span>
+          <span class="hit-badge">Ouvir trecho</span>
+        </button>
+        <button class="hit-action" type="button" data-musica="Bang" data-trecho="Bang!">
+          <span>Bang</span>
+          <span class="hit-badge">Ouvir trecho</span>
+        </button>
+        <button class="hit-action" type="button" data-musica="Show das Poderosas" data-trecho="Show das Poderosas!">
+          <span>Show das Poderosas</span>
+          <span class="hit-badge">Ouvir trecho</span>
+        </button>
+        <button class="hit-action" type="button" data-musica="Vai Malandra" data-trecho="Vai Malandra!">
+          <span>Vai Malandra</span>
+          <span class="hit-badge">Ouvir trecho</span>
+        </button>
+        <button class="hit-action" type="button" data-musica="Downtown" data-trecho="Downtown!">
+          <span>Downtown</span>
+          <span class="hit-badge">Ouvir trecho</span>
+        </button>
+      </div>
+
+      <div class="audio-panel" id="audio-panel">
+        <span class="audio-status-text" id="audio-status-text">Selecione uma música acima para reproduzir o trecho.</span>
+        <button type="button" class="stop-audio-btn" id="stop-audio-btn">Parar áudio</button>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Você gosta da Anitta?</h2>
+        <p class="section-subtitle">Deixe a sua resposta sobre a artista.</p>
+      </div>
+
+      <div class="poll-row">
+        <button id="sim" class="vote-yes" type="button">Sim</button>
+        <button id="nao" class="vote-no" type="button">Não</button>
+      </div>
+      <p class="poll-feedback" id="resposta-fa" aria-live="polite"></p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Assista ao maior sucesso da Anitta no YouTube</h2>
+        <p class="section-subtitle">Acesse o clipe oficial diretamente no YouTube.</p>
+      </div>
+
+      <a
+        id="video-btn"
+        class="yt-cta-btn"
+        href="https://www.youtube.com/results?search_query=Anitta+Envolver+oficial"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Assistir no YouTube</span>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    const btnSim = document.getElementById('sim');
+    const btnNao = document.getElementById('nao');
+    const respostaFa = document.getElementById('resposta-fa');
+
+    if (btnSim && btnNao && respostaFa) {
+      btnSim.addEventListener('click', () => {
+        respostaFa.textContent = 'Que massa! Você curte o som da Anitta.';
+        respostaFa.style.color = '#8ce99a';
+      });
+
+      btnNao.addEventListener('click', () => {
+        respostaFa.textContent = 'Tudo bem! Gosto musical cada um tem o seu.';
+        respostaFa.style.color = '#f2b84b';
+      });
+    }
+
+    const botoesMusica = document.querySelectorAll('.hit-action');
+    const audioStatusText = document.getElementById('audio-status-text');
+    const stopAudioBtn = document.getElementById('stop-audio-btn');
+
+    function pararAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      botoesMusica.forEach((btn) => btn.classList.remove('active'));
+      if (stopAudioBtn) stopAudioBtn.classList.remove('visible');
+    }
+
+    botoesMusica.forEach((botao) => {
+      botao.addEventListener('click', () => {
+        const musica = botao.dataset.musica;
+        const trecho = botao.dataset.trecho;
+
+        pararAudio();
+        botao.classList.add('active');
+        if (audioStatusText) {
+          audioStatusText.textContent = `Reproduzindo trecho de "${musica}": ${trecho}`;
+        }
+        if (stopAudioBtn) {
+          stopAudioBtn.classList.add('visible');
+        }
+
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(trecho);
+          utterance.lang = 'pt-BR';
+          utterance.rate = 1.05;
+          utterance.onend = () => {
+            botao.classList.remove('active');
+            if (stopAudioBtn) stopAudioBtn.classList.remove('visible');
+          };
+          window.speechSynthesis.speak(utterance);
+        }
+      });
+    });
+
+    if (stopAudioBtn) {
+      stopAudioBtn.addEventListener('click', () => {
+        pararAudio();
+        if (audioStatusText) {
+          audioStatusText.textContent = 'Áudio interrompido.';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
